@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subject Guide: Al-Qur'an dan Tafsir di Web</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Serif untuk Judul, Sans-serif untuk Isi, Amiri untuk Teks Arab -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#1B4332',
+            emeraldMid: '#2D6A4F',
+            sageWarm: '#52796F',
+            sageSoft: '#D8E2DC',
+            paper: '#FAF7F0',
+            paperDark: '#F2ECE0',
+            ink: '#2B2D2F',
+            inkMuted: '#5C6166',
+            goldAccent: '#B08968'
+          },
+          fontFamily: {
+            serif: ['Merriweather', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            arabic: ['Amiri', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F0;
+      color: #2B2D2F;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .arabic {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: 1.25em;
+      line-height: 1.8;
+    }
+    .placeholder-badge {
+      background-color: #FEF3C7;
+      color: #92400E;
+      border: 1px dashed #D97706;
+      padding: 0.1rem 0.4rem;
+      border-radius: 0.375rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .tab-btn {
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background-color: #1B4332;
+      color: #FAF7F0;
+      box-shadow: 0 4px 12px rgba(27, 67, 50, 0.2);
+    }
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar lembut */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F2ECE0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #95A79E;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #52796F;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emeraldDeep selection:text-paper">
+
+  <!-- Header Utama -->
+  <header class="bg-emeraldDeep text-paper border-b-4 border-goldAccent shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+        <div class="max-w-4xl">
+          <div class="inline-flex items-center gap-2 text-xs font-medium tracking-wider uppercase text-sageSoft bg-emeraldMid/50 px-3 py-1 rounded-full mb-3 border border-sageSoft/20">
+            <span>UAS Layanan Rujukan Islam</span>
+            <span>•</span>
+            <span>Subject Guide Berbasis Web</span>
+          </div>
+          <h1 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight text-white">
+            Perilaku Pencarian Informasi Al-Qur'an dan Tafsir di Web
+          </h1>
+          <p class="mt-2 text-sageSoft text-sm sm:text-base max-w-3xl">
+            Peta Sumber Rujukan tentang Kata Kunci Arab, Evaluasi Sumber Digital, dan Rujukan Otoritatif
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row md:flex-col items-start md:items-end gap-2 text-xs text-sageSoft shrink-0">
+          <span class="bg-emeraldMid/60 px-3 py-1.5 rounded-lg border border-sageSoft/20">
+            Diperbarui: <strong class="text-white">31 Desember 2026</strong>
+          </span>
+          <button id="toggleHighlightBtn" class="bg-paper/10 hover:bg-paper/20 text-white px-3 py-1.5 rounded-lg border border-paper/20 transition cursor-pointer">
+            Sorot tanda [ISI DATA]
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigasi Tab -->
+    <nav class="bg-paperDark/95 border-t border-sageSoft/40 sticky top-0 z-30 shadow-sm backdrop-blur-sm">
+      <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
+        <div class="flex overflow-x-auto gap-1.5 py-2.5 no-scrollbar" role="tablist" aria-label="Navigasi Subject Guide">
+          <button class="tab-btn active shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-ink hover:bg-sageSoft/60" data-tab="beranda" role="tab" aria-selected="true">
+            1. Beranda
+          </button>
+          <button class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-ink hover:bg-sageSoft/60" data-tab="kitab" role="tab" aria-selected="false">
+            2. Kitab Inti &amp; Bagan
+          </button>
+          <button class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-ink hover:bg-sageSoft/60" data-tab="rujukan" role="tab" aria-selected="false">
+            3. Sumber Rujukan
+          </button>
+          <button class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-ink hover:bg-sageSoft/60" data-tab="database" role="tab" aria-selected="false">
+            4. Database Digital
+          </button>
+          <button class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-ink hover:bg-sageSoft/60" data-tab="koleksi" role="tab" aria-selected="false">
+            5. Koleksi Khusus
+          </button>
+          <button class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-ink hover:bg-sageSoft/60" data-tab="tips" role="tab" aria-selected="false">
+            6. Tips Penelusuran
+          </button>
+          <button class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-ink hover:bg-sageSoft/60" data-tab="wawancara" role="tab" aria-selected="false">
+            7. Wawancara &amp; Uji Coba
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- Indikator Progres Kelengkapan (Banner Ringkas) -->
+    <div id="completenessBanner" class="mb-6 bg-amber-50/90 border border-amber-300 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm text-amber-900">
+      <div class="flex items-start sm:items-center gap-2">
+        <span class="mt-0.5 sm:mt-0 inline-block w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
+        <p>
+          <strong>Data belum lengkap?</strong> Cari tanda <span class="placeholder-badge">[ISI DATA]</span> untuk melengkapi edisi kitab yang dilihat langsung, foto koleksi khusus, hasil pencarian mandiri, serta ringkasan wawancara lapangan.
+        </p>
+      </div>
+      <span id="placeholderCount" class="shrink-0 font-semibold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full self-start sm:self-center">
+        Menghitung...
+      </span>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: BERANDA                                            -->
+    <!-- ========================================================= -->
+    <section id="tab-beranda" class="tab-panel active">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Kolom Kiri (2/3) -->
+        <div class="lg:col-span-2 space-y-6">
+          <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-sageSoft/70">
+            <h2 class="font-serif text-2xl font-bold text-emeraldDeep mb-3">
+              Ruang Lingkup Kajian
+            </h2>
+            <p class="text-ink leading-relaxed mb-4">
+              <em>Subject guide</em> ini dirancang sebagai peta navigasi akademis bagi siapa pun yang menelusuri literatur <strong>Al-Qur'an, Tafsir, dan <em>Ulumul Qur'an</em></strong> di era digital. Di web saat ini, kutipan ayat dan potongan tafsir tersebar luas di blog, media sosial, hingga forum tanya-jawab yang sering kehilangan konteks, tidak menyebutkan edisi cetakan, atau bahkan keliru dalam menyandarkan pendapat kepada mufasir.
+            </p>
+            <p class="text-ink leading-relaxed">
+              Panduan ini menjembatani kebiasaan pencarian modern berbasis mesin telusur dengan tradisi rujukan Islam klasik yang ketat: mulai dari pemilihan <strong>kata kunci berbasis akar kata Arab</strong>, pemetaan 15 kitab inti otoritatif beserta relasi <em>matan–syarah–hasyiyah</em>, cara membaca kamus biografi mufasir, hingga rubrik evaluasi sumber digital sebelum sebuah tautan dikutip dalam karya ilmiah.
+            </p>
+
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-paperDark">
+              <div class="bg-paper rounded-xl p-4 border border-sageSoft/60">
+                <div class="text-2xl font-serif font-bold text-emeraldDeep">15</div>
+                <div class="text-xs text-inkMuted mt-1 font-medium">Kitab Inti Tafsir &amp; Ulumul Qur'an</div>
+              </div>
+              <div class="bg-paper rounded-xl p-4 border border-sageSoft/60">
+                <div class="text-2xl font-serif font-bold text-emeraldDeep">4+</div>
+                <div class="text-xs text-inkMuted mt-1 font-medium">Kamus Biografi &amp; Karya Rujukan</div>
+              </div>
+              <div class="bg-paper rounded-xl p-4 border border-sageSoft/60">
+                <div class="text-2xl font-serif font-bold text-emeraldDeep">5</div>
+                <div class="text-xs text-inkMuted mt-1 font-medium">Database Digital &amp; Rubrik Evaluasi</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-sageSoft/70">
+            <h2 class="font-serif text-xl font-bold text-emeraldDeep mb-4">
+              Untuk Siapa Panduan Ini Dibuat?
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-xl bg-paper/70 border border-sageSoft/50">
+                <h3 class="font-semibold text-emeraldMid text-sm mb-1">Mahasiswa Skripsi</h3>
+                <p class="text-xs text-inkMuted leading-relaxed">
+                  Membantu menemukan tafsir primer yang relevan, memverifikasi edisi cetak, serta menyusun daftar pustaka yang kredibel.
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-paper/70 border border-sageSoft/50">
+                <h3 class="font-semibold text-emeraldMid text-sm mb-1">Mahasiswa Tesis / Riset</h3>
+                <p class="text-xs text-inkMuted leading-relaxed">
+                  Memetakan perbedaan corak (<em>bil-ma'tsur</em> vs <em>bir-ra'yi</em>), melacak silsilah <em>syarah–hasyiyah</em>, dan menelusuri manuskrip.
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-paper/70 border border-sageSoft/50">
+                <h3 class="font-semibold text-emeraldMid text-sm mb-1">Peneliti Pemula</h3>
+                <p class="text-xs text-inkMuted leading-relaxed">
+                  Memberikan panduan praktis akar kata Arab dan transliterasi agar tidak terjebak pada sumber sekunder atau terjemahan viral.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan (1/3): Kontak Pustakawan & Info -->
+        <div class="space-y-6">
+          <div class="bg-emeraldDeep text-paper rounded-2xl p-6 shadow-md">
+            <div class="text-xs uppercase tracking-wider text-sageSoft font-semibold mb-2">
+              Kontak Pustakawan / Pengelola
+            </div>
+            <h2 class="font-serif text-xl font-bold text-white mb-4">
+              Butuh Bantuan Rujukan?
+            </h2>
+            <div class="space-y-3 text-sm">
+              <div class="bg-emeraldMid/50 rounded-xl p-3 border border-sageSoft/20">
+                <div class="text-xs text-sageSoft">Nama Pengelola / Pustakawan</div>
+                <div class="font-medium mt-0.5"><span class="placeholder-badge">[ISI DATA: Nama Anda / Pustakawan]</span></div>
+              </div>
+              <div class="bg-emeraldMid/50 rounded-xl p-3 border border-sageSoft/20">
+                <div class="text-xs text-sageSoft">Email Layanan</div>
+                <div class="font-medium mt-0.5"><span class="placeholder-badge">[ISI DATA: email@kampus.ac.id]</span></div>
+              </div>
+              <div class="bg-emeraldMid/50 rounded-xl p-3 border border-sageSoft/20">
+                <div class="text-xs text-sageSoft">Jam Layanan Konsultasi</div>
+                <div class="font-medium mt-0.5"><span class="placeholder-badge">[ISI DATA: Sen–Jum, 08.30–16.00 WIB]</span></div>
+              </div>
+              <div class="bg-emeraldMid/50 rounded-xl p-3 border border-sageSoft/20">
+                <div class="text-xs text-sageSoft">Lokasi Meja Rujukan</div>
+                <div class="font-medium mt-0.5"><span class="placeholder-badge">[ISI DATA: Perpustakaan / Ruang Rujukan]</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-sageSoft/70">
+            <h3 class="font-serif font-bold text-emeraldDeep text-base mb-3">
+              Alur Penggunaan Cepat
+            </h3>
+            <ol class="space-y-2.5 text-sm text-inkMuted list-decimal list-inside">
+              <li>Tentukan <strong>akar kata Arab</strong> di tab <em>Tips Penelusuran</em>.</li>
+              <li>Pilih <strong>kitab primer</strong> di tab <em>Kitab Inti &amp; Bagan</em>.</li>
+              <li>Cek biografi mufasir &amp; indeks di <em>Sumber Rujukan</em>.</li>
+              <li>Telusuri versi digital di tab <em>Database Digital</em> &amp; uji otoritasnya.</li>
+            </ol>
+            <div class="mt-4 pt-4 border-t border-paperDark text-xs text-inkMuted">
+              Terakhir diperbarui: <strong class="text-ink">31 Desember 2026</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: KITAB INTI & BAGAN                                 -->
+    <!-- ========================================================= -->
+    <section id="tab-kitab" class="tab-panel">
+      <!-- Bagan Visual Matan -> Syarah -> Hasyiyah -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-sageSoft/70 mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-emeraldDeep">
+              Bagan Hubungan Matan, Syarah, dan Hasyiyah
+            </h2>
+            <p class="text-sm text-inkMuted mt-1">
+              Memahami lapisan teks dalam tradisi Tafsir &amp; <em>Ulumul Qur'an</em> mencegah peneliti mengutip komentar sekunder seolah-olah pendapat pengarang asli.
+            </p>
+          </div>
+          <span class="text-xs font-semibold bg-sageSoft/60 text-emeraldDeep px-3 py-1 rounded-full self-start">
+            Contoh Alur Literatur
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 items-stretch gap-3">
+          <!-- Matan -->
+          <div class="bg-emeraldDeep text-paper rounded-xl p-4 shadow-sm flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider font-semibold text-sageSoft">Lapisan 1</span>
+              <h3 class="font-serif text-lg font-bold text-white mt-0.5">Matan (Teks Induk)</h3>
+              <p class="text-xs text-sageSoft mt-2 leading-relaxed">
+                Karya dasar yang ringkas, padat, atau kitab tafsir induk yang menjadi rujukan utama generasi berikutnya.
+              </p>
+            </div>
+            <div class="mt-3 pt-3 border-t border-paper/15 text-xs">
+              <div class="text-sageSoft">Contoh Tafsir:</div>
+              <div class="font-medium text-white">Tafsir al-Jalalayn / Anwar al-Tanzil (al-Baydawi)</div>
+            </div>
+          </div>
+
+          <!-- Panah -->
+          <div class="hidden md:flex items-center justify-center text-emeraldMid text-2xl font-bold" aria-hidden="true">
+            →
+          </div>
+
+          <!-- Syarah -->
+          <div class="bg-emeraldMid text-paper rounded-xl p-4 shadow-sm flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider font-semibold text-sageSoft">Lapisan 2</span>
+              <h3 class="font-serif text-lg font-bold text-white mt-0.5">Syarah (Penjelasan)</h3>
+              <p class="text-xs text-sageSoft mt-2 leading-relaxed">
+                Karya yang mengurai kalimat ringkas dalam <em>matan</em>, menjelaskan dalil, konteks <em>nuzul</em>, bahasa, dan <em>qira'at</em>.
+              </p>
+            </div>
+            <div class="mt-3 pt-3 border-t border-paper/15 text-xs">
+              <div class="text-sageSoft">Contoh:</div>
+              <div class="font-medium text-white">Penjelasan &amp; tahqiq atas al-Jalalayn atau al-Kashshaf</div>
+            </div>
+          </div>
+
+          <!-- Panah -->
+          <div class="hidden md:flex items-center justify-center text-emeraldMid text-2xl font-bold" aria-hidden="true">
+            →
+          </div>
+
+          <!-- Hasyiyah -->
+          <div class="bg-paperDark text-ink rounded-xl p-4 border-2 border-goldAccent/60 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider font-semibold text-goldAccent">Lapisan 3</span>
+              <h3 class="font-serif text-lg font-bold text-emeraldDeep mt-0.5">Hasyiyah (Catatan Tepi)</h3>
+              <p class="text-xs text-inkMuted mt-2 leading-relaxed">
+                Komentar lanjutan, kritik, atau pengayaan atas <em>syarah</em>/kitab sebelumnya yang sangat penting untuk melacak perdebatan ulama.
+              </p>
+            </div>
+            <div class="mt-3 pt-3 border-t border-goldAccent/30 text-xs">
+              <div class="text-inkMuted">Contoh:</div>
+              <div class="font-semibold text-emeraldDeep">Hasyiyah al-Sawi 'ala Tafsir al-Jalalayn; Hasyiyah al-Zadeh atas al-Baydawi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kontrol Filter & Pencarian Kitab -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div class="flex flex-wrap gap-2" id="kitabFilters">
+          <button class="filter-btn active px-3.5 py-1.5 rounded-full text-xs font-medium bg-emeraldDeep text-paper border border-emeraldDeep transition cursor-pointer" data-filter="Semua">
+            Semua (15)
+          </button>
+          <button class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-ink border border-sageSoft hover:bg-sageSoft/40 transition cursor-pointer" data-filter="Tafsir bil-Ma'tsur">
+            Tafsir bil-Ma'tsur
+          </button>
+          <button class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-ink border border-sageSoft hover:bg-sageSoft/40 transition cursor-pointer" data-filter="Tafsir bir-Ra'yi">
+            Tafsir bir-Ra'yi
+          </button>
+          <button class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-ink border border-sageSoft hover:bg-sageSoft/40 transition cursor-pointer" data-filter="Ulumul Qur'an">
+            Ulumul Qur'an
+          </button>
+          <button class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-ink border border-sageSoft hover:bg-sageSoft/40 transition cursor-pointer" data-filter="Kosakata/I'rab">
+            Kosakata/I'rab
+          </button>
+        </div>
+
+        <div class="relative w-full md:w-72">
+          <input
+            type="text"
+            id="kitabSearch"
+            placeholder="Cari judul, pengarang, kata kunci..."
+            class="w-full pl-9 pr-4 py-2 rounded-xl bg-white border border-sageSoft text-sm focus:outline-none focus:ring-2 focus:ring-emeraldMid/50 focus:border-emeraldMid"
+          />
+          <svg class="w-4 h-4 text-inkMuted absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Grid 15 Kitab Inti -->
+      <div id="kitabGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Dirender oleh JavaScript -->
+      </div>
+      <div id="kitabEmpty" class="hidden text-center py-12 bg-white rounded-2xl border border-sageSoft/60 text-inkMuted text-sm">
+        Tidak ada kitab yang cocok dengan filter atau kata kunci tersebut.
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: SUMBER RUJUKAN                                     -->
+    <!-- ========================================================= -->
+    <section id="tab-rujukan" class="tab-panel">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-sageSoft/70 mb-6">
+        <h2 class="font-serif text-2xl font-bold text-emeraldDeep mb-2">
+          Sumber Rujukan Khusus (Kamus Biografi &amp; Indeks)
+        </h2>
+        <p class="text-sm text-inkMuted">
+          Sebelum mengutip pendapat seorang mufasir dari situs web, gunakan karya rujukan ini untuk memverifikasi latar belakang keilmuan, mazhab, periode hidup, serta ketepatan lafaz ayat.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Rujukan 1 -->
+        <article class="bg-white rounded-2xl p-6 shadow-sm border border-sageSoft/70 flex flex-col">
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div>
+              <span class="text-xs font-semibold text-emeraldMid bg-sageSoft/50 px-2.5 py-1 rounded-full">Sejarah &amp; Aliran Tafsir</span>
+              <h3 class="font-serif text-lg font-bold text-emeraldDeep mt-2">
+                al-Tafsir wa al-Mufassirun
+              </h3>
+              <p class="text-xs text-inkMuted mt-0.5">Pengarang: Muhammad Husayn al-Dhahabi (w. 1397 H / 1977 M)</p>
+            </div>
+          </div>
+          <p class="text-sm text-ink leading-relaxed mb-4">
+            Karya rujukan klasik-modern paling populer untuk memetakan sejarah perkembangan tafsir sejak masa Nabi, Sahabat, Tabi'in, hingga era modern, lengkap dengan pengelompokan <em>bil-ma'tsur</em>, <em>bir-ra'yi</em>, sufi, fiqhi, dan corak sektarian.
+          </p>
+          <div class="mt-auto bg-paper rounded-xl p-4 border border-sageSoft/50 text-xs space-y-1.5">
+            <div class="font-semibold text-emeraldDeep">Cara Memakainya:</div>
+            <p class="text-inkMuted">1. Buka jilid sesuai periode atau aliran mufasir yang sedang diteliti.</p>
+            <p class="text-inkMuted">2. Baca biografi singkat, metode penafsiran, serta catatan kritik atas kitab tersebut.</p>
+            <p class="text-inkMuted">3. Edisi yang dicek: <span class="placeholder-badge">[ISI DATA: penerbit/tahun]</span></p>
+          </div>
+        </article>
+
+        <!-- Rujukan 2 -->
+        <article class="bg-white rounded-2xl p-6 shadow-sm border border-sageSoft/70 flex flex-col">
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div>
+              <span class="text-xs font-semibold text-emeraldMid bg-sageSoft/50 px-2.5 py-1 rounded-full">Kamus Biografi Mufasir</span>
+              <h3 class="font-serif text-lg font-bold text-emeraldDeep mt-2">
+                Tabaqat al-Mufassirin
+              </h3>
+              <p class="text-xs text-inkMuted mt-0.5">Pengarang: Jalal al-Din al-Suyuti (w. 911 H) / Muhammad b. Ali al-Dawudi (w. 945 H)</p>
+            </div>
+          </div>
+          <p class="text-sm text-ink leading-relaxed mb-4">
+            Kamus biografi khusus para mufasir yang disusun secara alfabetis. Sangat berguna ketika menemukan nama mufasir di internet dan perlu memastikan tahun wafat, guru, murid, serta judul asli kitab tafsir yang dinisbahkan kepadanya.
+          </p>
+          <div class="mt-auto bg-paper rounded-xl p-4 border border-sageSoft/50 text-xs space-y-1.5">
+            <div class="font-semibold text-emeraldDeep">Cara Memakainya:</div>
+            <p class="text-inkMuted">1. Cari entri berdasarkan huruf awal nama populer (<em>ism</em> atau <em>shuhrah</em>).</p>
+            <p class="text-inkMuted">2. Bandingkan entri di al-Suyuti (ringkas) dengan al-Dawudi (lebih rinci).</p>
+            <p class="text-inkMuted">3. Edisi yang dicek: <span class="placeholder-badge">[ISI DATA: penerbit/tahun]</span></p>
+          </div>
+        </article>
+
+        <!-- Rujukan 3 -->
+        <article class="bg-white rounded-2xl p-6 shadow-sm border border-sageSoft/70 flex flex-col">
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div>
+              <span class="text-xs font-semibold text-emeraldMid bg-sageSoft/50 px-2.5 py-1 rounded-full">Indeks Ayat / Konkordansi</span>
+              <h3 class="font-serif text-lg font-bold text-emeraldDeep mt-2">
+                al-Mu'jam al-Mufahras li Alfaz al-Qur'an al-Karim
+              </h3>
+              <p class="text-xs text-inkMuted mt-0.5">Penyusun: Muhammad Fu'ad 'Abd al-Baqi (w. 1388 H / 1968 M)</p>
+            </div>
+          </div>
+          <p class="text-sm text-ink leading-relaxed mb-4">
+            Indeks terlengkap kata-kata Al-Qur'an berbasis <strong>akar kata Arab (<em>jidhr</em>)</strong>. Menjadi jembatan wajib sebelum membuka kitab tafsir agar tidak ada ayat relevan yang terlewat akibat perbedaan imbuhan atau bentuk kata kerja.
+          </p>
+          <div class="mt-auto bg-paper rounded-xl p-4 border border-sageSoft/50 text-xs space-y-1.5">
+            <div class="font-semibold text-emeraldDeep">Cara Memakainya:</div>
+            <p class="text-inkMuted">1. Kembalikan kata yang dicari ke akar kata 3 huruf (mis. <span class="arabic">استغفار</span> → <span class="arabic">غفر</span>).</p>
+            <p class="text-inkMuted">2. Telusuri urutan huruf hijaiyah untuk menemukan nomor surah dan ayatnya.</p>
+            <p class="text-inkMuted">3. Edisi yang dicek: <span class="placeholder-badge">[ISI DATA: penerbit/tahun]</span></p>
+          </div>
+        </article>
+
+        <!-- Rujukan 4 -->
+        <article class="bg-white rounded-2xl p-6 shadow-sm border border-sageSoft/70 flex flex-col">
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div>
+              <span class="text-xs font-semibold text-emeraldMid bg-sageSoft/50 px-2.5 py-1 rounded-full">Leksikon Semantik Arab</span>
+              <h3 class="font-serif text-lg font-bold text-emeraldDeep mt-2">
+                Lisan al-'Arab &amp; Mufradat Alfaz al-Qur'an
+              </h3>
+              <p class="text-xs text-inkMuted mt-0.5">Ibn Manzur (w. 711 H) &amp; al-Raghib al-Isfahani (w. 502 H)</p>
+            </div>
+          </div>
+          <p class="text-sm text-ink leading-relaxed mb-4">
+            <em>Mufradat al-Raghib</em> khusus membedah nuansa semantik kata dalam Al-Qur'an, sedangkan <em>Lisan al-'Arab</em> memperkaya bukti pemakaian bahasa Arab klasik (<em>syahid</em> syair dan hadis) untuk menguji terjemahan populer di web.
+          </p>
+          <div class="mt-auto bg-paper rounded-xl p-4 border border-sageSoft/50 text-xs space-y-1.5">
+            <div class="font-semibold text-emeraldDeep">Cara Memakainya:</div>
+            <p class="text-inkMuted">1. Mulai dari <em>Mufradat</em> untuk definisi ringkas yang langsung dikaitkan dengan ayat.</p>
+            <p class="text-inkMuted">2. Perluas di <em>Lisan al-'Arab</em> dengan sistem akar kata (huruf akhir sebagai bab).</p>
+            <p class="text-inkMuted">3. Edisi yang dicek: <span class="placeholder-badge">[ISI DATA: penerbit/tahun]</span></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: DATABASE DIGITAL                                   -->
+    <!-- ========================================================= -->
+    <section id="tab-database" class="tab-panel">
+      <!-- Rubrik Evaluasi Sumber Digital -->
+      <div class="bg-emeraldDeep text-paper rounded-2xl p-6 sm:p-8 shadow-md mb-8">
+        <h2 class="font-serif text-2xl font-bold text-white mb-2">
+          Rubrik Evaluasi Sumber Digital Tafsir
+        </h2>
+        <p class="text-sm text-sageSoft mb-5">
+          Gunakan 4 indikator ini sebelum mengutip teks Al-Qur'an atau tafsir dari website, aplikasi, maupun PDF daring.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-emeraldMid/50 border border-sageSoft/20 rounded-xl p-4">
+            <div class="font-serif font-bold text-white text-sm mb-1">1. Otoritas &amp; Sanad</div>
+            <p class="text-xs text-sageSoft leading-relaxed">Apakah pengelola situs jelas? Apakah pendapat disandarkan ke kitab asli dan mufasir yang dikenal?</p>
+          </div>
+          <div class="bg-emeraldMid/50 border border-sageSoft/20 rounded-xl p-4">
+            <div class="font-serif font-bold text-white text-sm mb-1">2. Edisi &amp; Muhaqqiq</div>
+            <p class="text-xs text-sageSoft leading-relaxed">Apakah teks digital menyebutkan cetakan, penerbit, tahun, atau nama <em>muhaqqiq</em> yang menjadi acuan?</p>
+          </div>
+          <div class="bg-emeraldMid/50 border border-sageSoft/20 rounded-xl p-4">
+            <div class="font-serif font-bold text-white text-sm mb-1">3. Kesesuaian Ayat &amp; Qira'at</div>
+            <p class="text-xs text-sageSoft leading-relaxed">Periksa harakat, nomor ayat (Kufah vs lainnya), dan kemungkinan salah ketik OCR pada teks Arab.</p>
+          </div>
+          <div class="bg-emeraldMid/50 border border-sageSoft/20 rounded-xl p-4">
+            <div class="font-serif font-bold text-white text-sm mb-1">4. Konteks Kutipan</div>
+            <p class="text-xs text-sageSoft leading-relaxed">Apakah potongan tafsir ditampilkan utuh, atau dipenggal sehingga mengubah kesimpulan pengarang?</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daftar 5 Database Digital -->
+      <div class="space-y-4">
+        <!-- DB 1 -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-sageSoft/70">
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-serif text-lg font-bold text-emeraldDeep">1. Maktabah Syamilah</h3>
+                <span class="text-xs bg-emeraldDeep/10 text-emeraldDeep px-2.5 py-0.5 rounded-full font-medium">shamela.ws</span>
+              </div>
+              <p class="text-sm text-ink mt-2">
+                <strong>Kekuatan:</strong> Ribuan kitab tafsir, <em>ulumul Qur'an</em>, dan kamus Arab dalam format teks yang dapat dicari lintas kitab dengan cepat, banyak yang sudah diberi penomoran halaman sesuai cetakan.
+              </p>
+              <p class="text-sm text-inkMuted mt-1">
+                <strong>Batasan:</strong> Rawan salah ketik (<em>tashif</em>) pada proses input manual; tetap harus diverifikasi dengan PDF cetakan asli untuk kutipan skripsi/tesis.
+              </p>
+            </div>
+            <div class="md:w-80 shrink-0 bg-paper rounded-xl p-4 border border-sageSoft/60 text-xs">
+              <div class="font-semibold text-emeraldDeep mb-1">Contoh Pencarian Sendiri</div>
+              <p class="text-inkMuted">Kueri: <span class="arabic font-semibold text-ink">صبر</span> / <code class="bg-paperDark px-1 rounded">أولي الألباب</code></p>
+              <p class="text-inkMuted mt-1.5">Catatan hasil: <span class="placeholder-badge">[ISI DATA: jumlah kitab/temuan &amp; tanggal akses]</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- DB 2 -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-sageSoft/70">
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-serif text-lg font-bold text-emeraldDeep">2. Internet Archive</h3>
+                <span class="text-xs bg-emeraldDeep/10 text-emeraldDeep px-2.5 py-0.5 rounded-full font-medium">archive.org</span>
+              </div>
+              <p class="text-sm text-ink mt-2">
+                <strong>Kekuatan:</strong> Menyediakan pindaian (PDF) edisi cetakan lama maupun baru sehingga halaman judul, penerbit, tahun, dan teks Arab dapat dilihat persis seperti buku fisik.
+              </p>
+              <p class="text-sm text-inkMuted mt-1">
+                <strong>Batasan:</strong> Metadata sering tidak seragam atau ditulis oleh pengunggah umum; kualitas OCR Arab sering kurang akurat.
+              </p>
+            </div>
+            <div class="md:w-80 shrink-0 bg-paper rounded-xl p-4 border border-sageSoft/60 text-xs">
+              <div class="font-semibold text-emeraldDeep mb-1">Contoh Pencarian Sendiri</div>
+              <p class="text-inkMuted">Kueri: <code class="bg-paperDark px-1 rounded">Tafsir al-Tabari Dar al-Ma'arif</code></p>
+              <p class="text-inkMuted mt-1.5">Catatan hasil: <span class="placeholder-badge">[ISI DATA: edisi yang ditemukan &amp; tanggal akses]</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- DB 3 -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-sageSoft/70">
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-serif text-lg font-bold text-emeraldDeep">3. Khastara Perpusnas</h3>
+                <span class="text-xs bg-emeraldDeep/10 text-emeraldDeep px-2.5 py-0.5 rounded-full font-medium">khastara.perpusnas.go.id</span>
+              </div>
+              <p class="text-sm text-ink mt-2">
+                <strong>Kekuatan:</strong> Koleksi digital naskah kuno Nusantara, mushaf lama, dan literatur tafsir lokal dari Perpustakaan Nasional RI dengan kurasi resmi.
+              </p>
+              <p class="text-sm text-inkMuted mt-1">
+                <strong>Batasan:</strong> Cakupan fokus pada koleksi Nusantara/RI; pencarian teks penuh di dalam naskah tulisan tangan tidak tersedia.
+              </p>
+            </div>
+            <div class="md:w-80 shrink-0 bg-paper rounded-xl p-4 border border-sageSoft/60 text-xs">
+              <div class="font-semibold text-emeraldDeep mb-1">Contoh Pencarian Sendiri</div>
+              <p class="text-inkMuted">Kueri: <code class="bg-paperDark px-1 rounded">Tafsir / Mushaf Al-Qur'an</code></p>
+              <p class="text-inkMuted mt-1.5">Catatan hasil: <span class="placeholder-badge">[ISI DATA: kode naskah/judul &amp; tanggal akses]</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- DB 4 -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-sageSoft/70">
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-serif text-lg font-bold text-emeraldDeep">4. Quran.com / Tanzil</h3>
+                <span class="text-xs bg-emeraldDeep/10 text-emeraldDeep px-2.5 py-0.5 rounded-full font-medium">quran.com • tanzil.net</span>
+              </div>
+              <p class="text-sm text-ink mt-2">
+                <strong>Kekuatan:</strong> Teks mushaf digital yang terverifikasi, antarmuka bersih, mendukung perbandingan terjemahan multi-bahasa, serta informasi surah/ayat yang cepat diakses.
+              </p>
+              <p class="text-sm text-inkMuted mt-1">
+                <strong>Batasan:</strong> Tafsir yang ditampilkan bersifat pilihan dan sebagian ringkasan; tetap perlu merujuk kitab tafsir lengkap untuk analisis akademis mendalam.
+              </p>
+            </div>
+            <div class="md:w-80 shrink-0 bg-paper rounded-xl p-4 border border-sageSoft/60 text-xs">
+              <div class="font-semibold text-emeraldDeep mb-1">Contoh Pencarian Sendiri</div>
+              <p class="text-inkMuted">Kueri: <code class="bg-paperDark px-1 rounded">QS. al-Baqarah: 255 / rahmah</code></p>
+              <p class="text-inkMuted mt-1.5">Catatan hasil: <span class="placeholder-badge">[ISI DATA: fitur yang dicoba &amp; tanggal akses]</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- DB 5 -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-sageSoft/70">
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-serif text-lg font-bold text-emeraldDeep">5. Altafsir.com</h3>
+                <span class="text-xs bg-emeraldDeep/10 text-emeraldDeep px-2.5 py-0.5 rounded-full font-medium">altafsir.com</span>
+              </div>
+              <p class="text-sm text-ink mt-2">
+                <strong>Kekuatan:</strong> Memungkinkan perbandingan tafsir lintas mazhab (Sunni, Syi'ah, Ibadi, Sufi, Bahasa) langsung per ayat, lengkap dengan info <em>qira'at</em> dan <em>asbab al-nuzul</em>.
+              </p>
+              <p class="text-sm text-inkMuted mt-1">
+                <strong>Batasan:</strong> Antarmuka klasik dan belum semua kitab tersedia dalam terjemahan bahasa Inggris/Indonesia.
+              </p>
+            </div>
+            <div class="md:w-80 shrink-0 bg-paper rounded-xl p-4 border border-sageSoft/60 text-xs">
+              <div class="font-semibold text-emeraldDeep mb-1">Contoh Pencarian Sendiri</div>
+              <p class="text-inkMuted">Kueri: <code class="bg-paperDark px-1 rounded">Surah al-Fatihah: 7 (al-Tabari vs al-Razi)</code></p>
+              <p class="text-inkMuted mt-1.5">Catatan hasil: <span class="placeholder-badge">[ISI DATA: perbandingan singkat &amp; tanggal akses]</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: KOLEKSI KHUSUS                                     -->
+    <!-- ========================================================= -->
+    <section id="tab-koleksi" class="tab-panel">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-sageSoft/70 mb-6">
+        <h2 class="font-serif text-2xl font-bold text-emeraldDeep mb-2">
+          Koleksi Khusus: Kitab Lama / Manuskrip
+        </h2>
+        <p class="text-sm text-inkMuted mb-6">
+          Template dokumentasi kunjungan perpustakaan untuk koleksi langka, kitab klasik cetakan awal, atau manuskrip Al-Qur'an dan Tafsir.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-paper rounded-xl p-5 border border-sageSoft/60">
+            <h3 class="font-serif font-bold text-emeraldDeep text-base mb-3">
+              Gambaran Koleksi
+            </h3>
+            <dl class="space-y-2.5 text-sm">
+              <div>
+                <dt class="text-xs text-inkMuted">Nama Perpustakaan</dt>
+                <dd class="font-medium mt-0.5"><span class="placeholder-badge">[ISI DATA: mis. Perpusnas RI / Perpustakaan Fakultas]</span></dd>
+              </div>
+              <div>
+                <dt class="text-xs text-inkMuted">Jenis Koleksi (Tafsir / Mushaf / Manuskrip)</dt>
+                <dd class="font-medium mt-0.5"><span class="placeholder-badge">[ISI DATA: deskripsi singkat koleksi lama]</span></dd>
+              </div>
+              <div>
+                <dt class="text-xs text-inkMuted">Contoh Judul / Nomor Panggil</dt>
+                <dd class="font-medium mt-0.5"><span class="placeholder-badge">[ISI DATA: judul, pengarang, call number]</span></dd>
+              </div>
+              <div>
+                <dt class="text-xs text-inkMuted">Tanggal Kunjungan</dt>
+                <dd class="font-medium mt-0.5"><span class="placeholder-badge">[ISI DATA: DD Bulan YYYY]</span></dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="bg-paper rounded-xl p-5 border border-sageSoft/60">
+            <h3 class="font-serif font-bold text-emeraldDeep text-base mb-3">
+              Cara Mengakses Koleksi
+            </h3>
+            <ol class="space-y-2 text-sm text-inkMuted list-decimal list-inside">
+              <li>Syarat keanggotaan / surat pengantar: <span class="placeholder-badge">[ISI DATA]</span></li>
+              <li>Pemesanan lewat OPAC / meja layanan: <span class="placeholder-badge">[ISI DATA]</span></li>
+              <li>Aturan penanganan fisik (sarung tangan, larangan flash): <span class="placeholder-badge">[ISI DATA]</span></li>
+              <li>Biaya reproduksi / digitalisasi (jika ada): <span class="placeholder-badge">[ISI DATA]</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- Area Galeri Foto -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-sageSoft/70">
+        <h3 class="font-serif text-xl font-bold text-emeraldDeep mb-4">
+          Galeri Foto Kunjungan
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="rounded-xl border-2 border-dashed border-sageSoft bg-paper/70 h-56 flex flex-col items-center justify-center p-4 text-center">
+            <svg class="w-10 h-10 text-sageWarm mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 16l4.5-4.5a2 2 0 012.8 0L15 16m-2-2l1.5-1.5a2 2 0 012.8 0L21 16m-9-9h.01M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <p class="text-xs font-semibold text-emeraldDeep">Masukkan foto kunjungan perpustakaan di sini</p>
+            <p class="text-[11px] text-inkMuted mt-1">Contoh: Ruang baca / lemari koleksi khusus</p>
+          </div>
+
+          <div class="rounded-xl border-2 border-dashed border-sageSoft bg-paper/70 h-56 flex flex-col items-center justify-center p-4 text-center">
+            <svg class="w-10 h-10 text-sageWarm mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 16l4.5-4.5a2 2 0 012.8 0L15 16m-2-2l1.5-1.5a2 2 0 012.8 0L21 16m-9-9h.01M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <p class="text-xs font-semibold text-emeraldDeep">Masukkan foto kunjungan perpustakaan di sini</p>
+            <p class="text-[11px] text-inkMuted mt-1">Contoh: Halaman judul / sampul kitab lama</p>
+          </div>
+
+          <div class="rounded-xl border-2 border-dashed border-sageSoft bg-paper/70 h-56 flex flex-col items-center justify-center p-4 text-center">
+            <svg class="w-10 h-10 text-sageWarm mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 16l4.5-4.5a2 2 0 012.8 0L15 16m-2-2l1.5-1.5a2 2 0 012.8 0L21 16m-9-9h.01M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <p class="text-xs font-semibold text-emeraldDeep">Masukkan foto kunjungan perpustakaan di sini</p>
+            <p class="text-[11px] text-inkMuted mt-1">Contoh: Papan informasi aturan akses koleksi</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 6: TIPS PENELUSURAN                                   -->
+    <!-- ========================================================= -->
+    <section id="tab-tips" class="tab-panel">
+      <!-- 1. Akar Kata Arab -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-sageSoft/70 mb-6">
+        <h2 class="font-serif text-2xl font-bold text-emeraldDeep mb-2">
+          1. Menelusuri dengan Akar Kata Arab (<em>Root Search</em>)
+        </h2>
+        <p class="text-sm text-inkMuted mb-5">
+          Hampir seluruh leksikon dan indeks Al-Qur'an disusun berdasarkan akar kata 3 huruf. Mencari kata turunan langsung di mesin telusur web sering melewatkan ayat lain yang satu rumpun makna.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-paper rounded-xl p-4 border border-sageSoft/60">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-emeraldMid uppercase">Kesabaran</span>
+              <span class="arabic text-2xl font-bold text-emeraldDeep">ص ب ر</span>
+            </div>
+            <p class="text-xs text-inkMuted leading-relaxed">
+              Turunan umum: <span class="arabic text-ink">صبر</span> (sabar), <span class="arabic text-ink">صابرين</span> (orang-orang yang sabar), <span class="arabic text-ink">اصطبر</span> (bersabarlah dengan tekun), <span class="arabic text-ink">مصبور</span>.
+            </p>
+          </div>
+
+          <div class="bg-paper rounded-xl p-4 border border-sageSoft/60">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-emeraldMid uppercase">Kasih Sayang</span>
+              <span class="arabic text-2xl font-bold text-emeraldDeep">ر ح م</span>
+            </div>
+            <p class="text-xs text-inkMuted leading-relaxed">
+              Turunan umum: <span class="arabic text-ink">رحمة</span> (rahmat), <span class="arabic text-ink">الرحمن</span> (al-Rahman), <span class="arabic text-ink">الرحيم</span> (al-Rahim), <span class="arabic text-ink">أرحام</span> (rahim/kekerabatan).
+            </p>
+          </div>
+
+          <div class="bg-paper rounded-xl p-4 border border-sageSoft/60">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-emeraldMid uppercase">Pengetahuan</span>
+              <span class="arabic text-2xl font-bold text-emeraldDeep">ع ل م</span>
+            </div>
+            <p class="text-xs text-inkMuted leading-relaxed">
+              Turunan umum: <span class="arabic text-ink">علم</span> (ilmu), <span class="arabic text-ink">علماء</span> (ulama), <span class="arabic text-ink">يعلمون</span> (mereka mengetahui), <span class="arabic text-ink">العالمين</span> (semesta alam).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Variasi Ejaan & Transliterasi -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-sageSoft/70 mb-6">
+        <h2 class="font-serif text-xl font-bold text-emeraldDeep mb-3">
+          2. Tabel Variasi Ejaan &amp; Transliterasi Latin
+        </h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="bg-paperDark text-emeraldDeep text-left">
+                <th class="p-3 rounded-tl-lg font-semibold">Istilah / Nama</th>
+                <th class="p-3 font-semibold">Ejaan Akademis (LC/IJMES)</th>
+                <th class="p-3 rounded-tr-lg font-semibold">Variasi Populer di Katalog/Web</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-paperDark">
+              <tr>
+                <td class="p-3 font-medium">Al-Qur'an</td>
+                <td class="p-3">al-Qur'ān</td>
+                <td class="p-3 text-inkMuted">Al-Qur'an, Alquran, Quran, Koran</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-medium">Tafsir al-Tabari</td>
+                <td class="p-3">Tafsīr al-Ṭabarī</td>
+                <td class="p-3 text-inkMuted">at-Thabari, al-Tabari, Ath-Thabari, Thabari</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-medium">Tafsir Ibn Katsir</td>
+                <td class="p-3">Tafsīr Ibn Kathīr</td>
+                <td class="p-3 text-inkMuted">Ibnu Katsir, Ibn Kasir, Ibn Kathir</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-medium">Tafsir al-Qurtubi</td>
+                <td class="p-3">Tafsīr al-Qurṭubī</td>
+                <td class="p-3 text-inkMuted">al-Qurthubi, Qurtubi, al-Kurtubi</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-medium">al-Suyuti</td>
+                <td class="p-3">al-Suyūṭī</td>
+                <td class="p-3 text-inkMuted">as-Suyuthi, as-Suyuti, Suyuthi</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. 5 Contoh Kesalahan Katalog / Metadata -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-sageSoft/70">
+        <h2 class="font-serif text-xl font-bold text-emeraldDeep mb-2">
+          3. Contoh Kesalahan Katalog / Metadata (Temuan Lapangan)
+        </h2>
+        <p class="text-sm text-inkMuted mb-4">
+          Sesuaikan tabel di bawah dengan 5 kesalahan nyata yang Anda temukan saat mengecek OPAC perpustakaan atau database daring.
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="bg-paperDark text-emeraldDeep text-left">
+                <th class="p-3 rounded-tl-lg font-semibold w-10">No</th>
+                <th class="p-3 font-semibold">Sumber / OPAC</th>
+                <th class="p-3 font-semibold">Kesalahan yang Ditemukan</th>
+                <th class="p-3 rounded-tr-lg font-semibold">Seharusnya</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-paperDark">
+              <tr>
+                <td class="p-3 text-inkMuted">1</td>
+                <td class="p-3"><span class="placeholder-badge">[ISI DATA: nama OPAC/DB]</span></td>
+                <td class="p-3 text-inkMuted">Contoh: Nama pengarang tidak konsisten (<em>Thabari</em> vs <em>Tabari</em>) sehingga hasil pencarian terpecah.</td>
+                <td class="p-3 text-ink">Gunakan tajuk entri seragam (authority control).</td>
+              </tr>
+              <tr>
+                <td class="p-3 text-inkMuted">2</td>
+                <td class="p-3"><span class="placeholder-badge">[ISI DATA: nama OPAC/DB]</span></td>
+                <td class="p-3 text-inkMuted">Contoh: Tahun terbit tertulis 0000 / tahun hijriah tertukar dengan masehi.</td>
+                <td class="p-3 text-ink">Cantumkan tahun terbit jelas &amp; penanda H/M.</td>
+              </tr>
+              <tr>
+                <td class="p-3 text-inkMuted">3</td>
+                <td class="p-3"><span class="placeholder-badge">[ISI DATA: nama OPAC/DB]</span></td>
+                <td class="p-3 text-inkMuted">Contoh: <em>Muhaqqiq</em> tercatat sebagai pengarang utama kitab klasik.</td>
+                <td class="p-3 text-ink">Pengarang asli di tajuk utama; <em>muhaqqiq</em> sebagai entri tambahan.</td>
+              </tr>
+              <tr>
+                <td class="p-3 text-inkMuted">4</td>
+                <td class="p-3"><span class="placeholder-badge">[ISI DATA: nama OPAC/DB]</span></td>
+                <td class="p-3 text-inkMuted">Contoh: Judul populer (<em>Tafsir Jalalain</em>) tanpa judul panjang/pengarang ganda (al-Mahalli &amp; al-Suyuti).</td>
+                <td class="p-3 text-ink">Lengkapi kedua pengarang &amp; judul asli.</td>
+              </tr>
+              <tr>
+                <td class="p-3 text-inkMuted">5</td>
+                <td class="p-3"><span class="placeholder-badge">[ISI DATA: nama OPAC/DB]</span></td>
+                <td class="p-3 text-inkMuted">Contoh: Salah klasifikasi subjek (kitab <em>Ulumul Qur'an</em> masuk rak Fiqh/Umum).</td>
+                <td class="p-3 text-ink">Sesuaikan kode klasifikasi DDC/297.1.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 7: WAWANCARA & UJI COBA                               -->
+    <!-- ========================================================= -->
+    <section id="tab-wawancara" class="tab-panel">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-sageSoft/70 mb-6">
+        <h2 class="font-serif text-2xl font-bold text-emeraldDeep mb-2">
+          Ringkasan Wawancara Awal
+        </h2>
+        <p class="text-sm text-inkMuted mb-6">
+          Isi ringkasan hasil wawancara singkat dengan 2 calon pengguna (mahasiswa skripsi/tesis) dan 1 pustakawan untuk menunjukkan bagaimana masukan mereka membentuk isi <em>subject guide</em> ini.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Pengguna 1 -->
+          <div class="bg-paper rounded-xl p-5 border border-sageSoft/60">
+            <div class="text-xs font-semibold uppercase text-emeraldMid mb-1">Pengguna 1</div>
+            <h3 class="font-serif font-bold text-emeraldDeep text-base mb-3">
+              <span class="placeholder-badge">[ISI DATA: Nama/Inisial, Semester]</span>
+            </h3>
+            <ul class="space-y-2 text-xs text-inkMuted">
+              <li><strong>Topik riset:</strong> <span class="placeholder-badge">[ISI DATA]</span></li>
+              <li><strong>Apa yang dicari:</strong> <span class="placeholder-badge">[ISI DATA]</span></li>
+              <li><strong>Kesulitan utama:</strong> <span class="placeholder-badge">[ISI DATA]</span></li>
+              <li><strong>Dampak ke guide:</strong> <span class="placeholder-badge">[ISI DATA]</span></li>
+            </ul>
+          </div>
+
+          <!-- Pengguna 2 -->
+          <div class="bg-paper rounded-xl p-5 border border-sageSoft/60">
+            <div class="text-xs font-semibold uppercase text-emeraldMid mb-1">Pengguna 2</div>
+            <h3 class="font-serif font-bold text-emeraldDeep text-base mb-3">
+              <span class="placeholder-badge">[ISI DATA: Nama/Inisial, Semester]</span>
+            </h3>
+            <ul class="space-y-2 text-xs text-inkMuted">
+              <li><strong>Topik riset:</strong> <span class="placeholder-badge">[ISI DATA]</span></li>
+              <li><strong>Apa yang dicari:</strong> <span class="placeholder-badge">[ISI DATA]</span></li>
+              <li><strong>Kesulitan utama:</strong> <span class="placeholder-badge">[ISI DATA]</span></li>
+              <li><strong>Dampak ke guide:</strong> <span class="placeholder-badge">[ISI DATA]</span></li>
+            </ul>
+          </div>
+
+          <!-- Pustakawan -->
+          <div class="bg-emeraldDeep/5 rounded-xl p-5 border border-emeraldMid/30">
+            <div class="text-xs font-semibold uppercase text-emeraldDeep mb-1">Pustakawan</div>
+            <h3 class="font-serif font-bold text-emeraldDeep text-base mb-3">
+              <span class="placeholder-badge">[ISI DATA: Nama/Jabatan]</span>
+            </h3>
+            <ul class="space-y-2 text-xs text-inkMuted">
+              <li><strong>Perpustakaan:</strong> <span class="placeholder-badge">[ISI DATA]</span></li>
+              <li><strong>Pertanyaan tersering pemustaka:</strong> <span class="placeholder-badge">[ISI DATA]</span></li>
+              <li><strong>Kendala katalog/koleksi:</strong> <span class="placeholder-badge">[ISI DATA]</span></li>
+              <li><strong>Saran untuk guide:</strong> <span class="placeholder-badge">[ISI DATA]</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Uji Coba & Perbaikan -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-sageSoft/70">
+        <h2 class="font-serif text-xl font-bold text-emeraldDeep mb-2">
+          Catatan Uji Coba Pengguna &amp; Perbaikan
+        </h2>
+        <p class="text-sm text-inkMuted mb-5">
+          Setelah website ini selesai diisi, minta 2 teman mencoba navigasi dan mencari satu kitab, lalu catat tanggapan serta perbaikannya.
+        </p>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="bg-paperDark text-emeraldDeep text-left">
+                <th class="p-3 rounded-tl-lg font-semibold">Penguji</th>
+                <th class="p-3 font-semibold">Tanggapan / Masukan</th>
+                <th class="p-3 font-semibold">Kondisi Sebelum</th>
+                <th class="p-3 rounded-tr-lg font-semibold">Perbaikan Sesudah</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-paperDark">
+              <tr>
+                <td class="p-3 font-medium">Penguji 1<br /><span class="placeholder-badge">[ISI DATA]</span></td>
+                <td class="p-3"><span class="placeholder-badge">[ISI DATA: apa yang mudah / membingungkan]</span></td>
+                <td class="p-3 text-inkMuted"><span class="placeholder-badge">[ISI DATA]</span></td>
+                <td class="p-3 text-ink"><span class="placeholder-badge">[ISI DATA]</span></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-medium">Penguji 2<br /><span class="placeholder-badge">[ISI DATA]</span></td>
+                <td class="p-3"><span class="placeholder-badge">[ISI DATA: apa yang mudah / membingungkan]</span></td>
+                <td class="p-3 text-inkMuted"><span class="placeholder-badge">[ISI DATA]</span></td>
+                <td class="p-3 text-ink"><span class="placeholder-badge">[ISI DATA]</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-paperDark border-t border-sageSoft/70 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-inkMuted">
+      <div>
+        <strong class="text-emeraldDeep">Subject Guide Al-Qur'an dan Tafsir di Web</strong> • Tugas UAS Layanan Rujukan Islam (31 Desember 2026)
+      </div>
+      <div>
+        Data belum lengkap? Cari tanda <span class="placeholder-badge">[ISI DATA]</span> untuk melengkapi temuan lapangan.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script Interaktif -->
+  <script>
+    // Data 15 Kitab Inti Tafsir & Ulumul Qur'an
+    const kitabData = [
+      {
+        id: 1,
+        judul: "Jāmi‘ al-Bayān ‘an Ta’wīl Āy al-Qur’ān (Tafsīr al-Ṭabarī)",
+        pengarang: "Abū Ja‘far Muḥammad b. Jarīr al-Ṭabarī (w. 310 H)",
+        muhaqqiq: "Maḥmūd Muḥammad Shākir / ‘Abd Allāh b. ‘Abd al-Muḥsin al-Turkī [verifikasi sesuai edisi]",
+        edisi: "[ISI DATA: penerbit, tahun, jumlah jilid yang dilihat]",
+        kategori: "Tafsir bil-Ma'tsur",
+        deskripsi: "Fondasi utama tafsir bil-ma'tsur yang menghimpun ribuan riwayat dari Sahabat, Tabi'in, dan Tabi'ut Tabi'in lengkap dengan sanadnya. Selain menyajikan riwayat, al-Tabari aktif menimbang pendapat terkuat (tarjih) dengan argumentasi bahasa Arab dan qira'at sehingga wajib dirujuk dalam penelitian tafsir klasik."
+      },
+      {
+        id: 2,
+        judul: "Tafsīr al-Qur’ān al-‘Aẓīm (Tafsīr Ibn Kathīr)",
+        pengarang: "Abū al-Fidā’ Ismā‘īl b. ‘Umar b. Kathīr (w. 774 H)",
+        muhaqqiq: "Sāmī b. Muḥammad Salāmah [verifikasi sesuai edisi]",
+        edisi: "[ISI DATA: penerbit, tahun, jumlah jilid yang dilihat]",
+        kategori: "Tafsir bil-Ma'tsur",
+        deskripsi: "Salah satu kitab tafsir paling populer yang menafsirkan Al-Qur'an dengan Al-Qur'an, hadis Nabi, serta pendapat Sahabat dan Tabi'in. Kitab ini dikenal kritis terhadap riwayat isra'iliyyat yang tidak berdasar sehingga sering menjadi rujukan awal mahasiswa ketika mencari dalil hadis terkait suatu ayat."
+      },
+      {
+        id: 3,
+        judul: "al-Jāmi‘ li Aḥkām al-Qur’ān (Tafsīr al-Qurṭubī)",
+        pengarang: "Abū ‘Abd Allāh Muḥammad b. Aḥmad al-Qurṭubī (w. 671 H)",
+        muhaqqiq: "‘Abd Allāh b. ‘Abd al-Muḥsin al-Turkī [verifikasi sesuai edisi]",
+        edisi: "[ISI DATA: penerbit, tahun, jumlah jilid yang dilihat]",
+        kategori: "Tafsir bil-Ma'tsur",
+        deskripsi: "Karya monumentalnya memfokuskan perhatian pada aspek hukum (ahkam) dari setiap ayat secara lintas mazhab, namun tetap kaya akan pembahasan bahasa, asbab al-nuzul, dan qira'at. Sangat berguna bagi peneliti yang mengkaji ayat-ayat hukum tanpa meninggalkan kerangka tafsir tekstual."
+      },
+      {
+        id: 4,
+        judul: "Tafsīr al-Jalālayn",
+        pengarang: "Jalāl al-Dīn al-Maḥallī (w. 864 H) & Jalāl al-Dīn al-Suyūṭī (w. 911 H)",
+        muhaqqiq: "Hasyiyah populer: Aḥmad b. Muḥammad al-Ṣāwī",
+        edisi: "[ISI DATA: penerbit, tahun yang dilihat]",
+        kategori: "Tafsir bil-Ma'tsur",
+        deskripsi: "Tafsir ringkas dan padat yang menjadi pintu masuk klasik bagi penuntut ilmu di pesantren maupun perguruan tinggi. Uraiannya berfokus pada makna leksikal, i'rab singkat, dan asbab al-nuzul inti, sehingga sering diberi syarah dan hasyiyah oleh ulama generasi berikutnya."
+      },
+      {
+        id: 5,
+        judul: "Mafātīḥ al-Ghayb (al-Tafsīr al-Kabīr)",
+        pengarang: "Fakhr al-Dīn al-Rāzī (w. 606 H)",
+        muhaqqiq: "[ISI DATA: nama muhaqqiq jika ada]",
+        edisi: "[ISI DATA: penerbit, tahun, jumlah jilid yang dilihat]",
+        kategori: "Tafsir bir-Ra'yi",
+        deskripsi: "Rujukan utama tafsir bir-ra'yi bernuansa filosofis, kalam, dan bahasa. Al-Razi menyusun penjelasan ayat secara sistematis dalam bentuk 'mas'alah' (poin-poin masalah), menonjolkan munasabah antar-ayat, serta mendiskusikan argumentasi rasional berbagai aliran pemikiran Islam klasik."
+      },
+      {
+        id: 6,
+        judul: "Ma‘ālim al-Tanzīl (Tafsīr al-Baghawī)",
+        pengarang: "Abū Muḥammad al-Ḥusayn b. Mas‘ūd al-Baghawī (w. 516 H)",
+        muhaqqiq: "Muḥammad ‘Abd Allāh al-Namir dkk. [verifikasi sesuai edisi]",
+        edisi: "[ISI DATA: penerbit, tahun, jumlah jilid yang dilihat]",
+        kategori: "Tafsir bil-Ma'tsur",
+        deskripsi: "Tafsir beraliran bil-ma'tsur yang lebih ringkas daripada al-Tabari karena menyaring sanad-sanad yang panjang. Kitab ini banyak merujuk kepada tafsir al-Tha'labi namun dengan penyeleksian riwayat yang lebih ketat serta penulisan bahasa yang jernih dan mudah diikuti."
+      },
+      {
+        id: 7,
+        judul: "al-Kashshāf ‘an Ḥaqā’iq Ghawāmiḍ al-Tanzīl",
+        pengarang: "Abū al-Qāsim Maḥmūd b. ‘Umar al-Zamakhsharī (w. 538 H)",
+        muhaqqiq: "[ISI DATA: nama muhaqqiq jika ada]",
+        edisi: "[ISI DATA: penerbit, tahun, jumlah jilid yang dilihat]",
+        kategori: "Tafsir bir-Ra'yi",
+        deskripsi: "Karya puncak dalam analisis balaghah, retorika, dan keindahan susunan bahasa Al-Qur'an. Meski pengarangnya bercorak teologi Mu'tazilah—sehingga perlu dibaca secara kritis—hampir semua mufasir besar sesudahnya merujuk keunggulan analisis linguistik dan sastra kitab ini."
+      },
+      {
+        id: 8,
+        judul: "Rūḥ al-Ma‘ānī fī Tafsīr al-Qur’ān al-‘Aẓīm wa al-Sab‘ al-Mathānī",
+        pengarang: "Shihāb al-Dīn Maḥmūd al-Ālūsī (w. 1270 H)",
+        muhaqqiq: "[ISI DATA: nama muhaqqiq jika ada]",
+        edisi: "[ISI DATA: penerbit, tahun, jumlah jilid yang dilihat]",
+        kategori: "Tafsir bir-Ra'yi",
+        deskripsi: "Ensiklopedia tafsir akhir era klasik yang memadukan riwayat bil-ma'tsur, analisis rasional, fiqh, serta tafsir isyari (sufistik). Al-Alusi kerap merangkum dan mengkritik pendapat mufasir sebelumnya seperti al-Zamakhshari, al-Razi, dan al-Baydawi secara seimbang."
+      },
+      {
+        id: 9,
+        judul: "Anwār al-Tanzīl wa Asrār al-Ta’wīl (Tafsīr al-Bayḍāwī)",
+        pengarang: "Nāṣir al-Dīn ‘Abd Allāh b. ‘Umar al-Bayḍāwī (w. 685 H)",
+        muhaqqiq: "Muḥammad ‘Abd al-Raḥmān al-Mar‘ashlī [verifikasi sesuai edisi]",
+        edisi: "[ISI DATA: penerbit, tahun, jumlah jilid yang dilihat]",
+        kategori: "Tafsir bir-Ra'yi",
+        deskripsi: "Tafsir ringkas dan sangat berpengaruh yang meramu kekuatan bahasa al-Kashshaf dengan perspektif teologi Sunni (Asy'ariyah). Karena redaksinya yang padat, kitab ini melahirkan puluhan hasyiyah penting yang diajarkan di pusat-pusat keilmuan Islam selama berabad-abad."
+      },
+      {
+        id: 10,
+        judul: "al-Taḥrīr wa al-Tanwīr",
+        pengarang: "Muḥammad al-Ṭāhir b. ‘Āshūr (w. 1393 H / 1973 M)",
+        muhaqqiq: "Tidak ada (karya modern)",
+        edisi: "[ISI DATA: penerbit al-Dār al-Tūnisiyyah, tahun]",
+        kategori: "Tafsir bir-Ra'yi",
+        deskripsi: "Salah satu mahakarya tafsir modern yang sangat kuat dalam analisis kebahasaan, retorika, dan maqasid (tujuan) syariat Al-Qur'an. Ibn Ashur selalu membuka setiap surah dengan pembahasan konteks historis dan tujuan utamanya sebelum membedah ayat secara mendalam."
+      },
+      {
+        id: 11,
+        judul: "Tafsīr al-Mishbāh: Pesan, Kesan, dan Keserasian Al-Qur’an",
+        pengarang: "M. Quraish Shihab",
+        muhaqqiq: "Tidak ada (karya kontemporer Indonesia)",
+        edisi: "[ISI DATA: Lentera Hati, tahun cetakan, 15 volume]",
+        kategori: "Tafsir bir-Ra'yi",
+        deskripsi: "Tafsir lengkap 30 juz berbahasa Indonesia yang menonjolkan keserasian (munasabah) antar-ayat, analisis kosakata Arab yang komunikatif, serta relevansi sosial bagi pembaca Nusantara. Menjadi rujukan penting untuk melihat bagaimana tafsir klasik diterjemahkan ke konteks keindonesiaan."
+      },
+      {
+        id: 12,
+        judul: "al-Itqān fī ‘Ulūm al-Qur’ān",
+        pengarang: "Jalāl al-Dīn ‘Abd al-Raḥmān al-Suyūṭī (w. 911 H)",
+        muhaqqiq: "Muḥammad Abū al-Faḍl Ibrāhīm [verifikasi sesuai edisi]",
+        edisi: "[ISI DATA: penerbit, tahun, jumlah jilid yang dilihat]",
+        kategori: "Ulumul Qur'an",
+        deskripsi: "Karya induk Ulumul Qur'an yang merangkum 80 cabang ilmu seputar Al-Qur'an, mulai dari sejarah turunnya wahyu, makki-madani, asbab al-nuzul, nasikh-mansukh, qira'at, hingga kaidah tafsir. Wajib menjadi pijakan metodologis sebelum memulai analisis teks Al-Qur'an."
+      },
+      {
+        id: 13,
+        judul: "al-Burhān fī ‘Ulūm al-Qur’ān",
+        pengarang: "Badr al-Dīn Muḥammad b. ‘Abd Allāh al-Zarkashī (w. 794 H)",
+        muhaqqiq: "Muḥammad Abū al-Faḍl Ibrāhīm [verifikasi sesuai edisi]",
+        edisi: "[ISI DATA: penerbit, tahun, jumlah jilid yang dilihat]",
+        kategori: "Ulumul Qur'an",
+        deskripsi: "Kitab Ulumul Qur'an komprehensif yang menjadi salah satu sumber utama al-Suyuti saat menyusun al-Itqan. Terdiri atas 47 bab yang sangat kuat dalam pembahasan munasabah ayat, retorika, serta kaidah-kaidah penafsiran dan kritik riwayat dalam studi Al-Qur'an."
+      },
+      {
+        id: 14,
+        judul: "al-Mufradāt fī Gharīb al-Qur’ān",
+        pengarang: "Abū al-Qāsim al-Ḥusayn b. Muḥammad al-Rāghib al-Iṣfahānī (w. 502 H)",
+        muhaqqiq: "Ṣafwān ‘Adnān al-Dāwūdī [verifikasi sesuai edisi]",
+        edisi: "[ISI DATA: penerbit, tahun yang dilihat]",
+        kategori: "Kosakata/I'rab",
+        deskripsi: "Kamus semantik khusus kosakata Al-Qur'an yang disusun berdasarkan akar kata Arab. Keunggulannya terletak pada kemampuan mengaitkan makna dasar bahasa (etimologi) dengan pergeseran makna terminologis ketika kata tersebut dipakai dalam berbagai ayat Al-Qur'an."
+      },
+      {
+        id: 15,
+        judul: "al-Mu‘jam al-Mufahras li Alfāẓ al-Qur’ān al-Karīm",
+        pengarang: "Muḥammad Fu’ād ‘Abd al-Bāqī (w. 1388 H / 1968 M)",
+        muhaqqiq: "Tidak ada (indeks modern)",
+        edisi: "[ISI DATA: penerbit, tahun yang dilihat]",
+        kategori: "Kosakata/I'rab",
+        deskripsi: "Karya konkordansi standar yang mendaftar seluruh lafaz Al-Qur'an beserta nomor surah dan ayatnya berdasarkan akar kata. Walaupun kini banyak aplikasi pencarian digital, versi buku ini tetap menjadi tolok ukur penting untuk memastikan tidak ada kata turunan yang luput saat riset."
+      }
+    ];
+
+    const kitabGrid = document.getElementById('kitabGrid');
+    const kitabEmpty = document.getElementById('kitabEmpty');
+    const kitabSearch = document.getElementById('kitabSearch');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+
+    let currentFilter = 'Semua';
+    let currentSearch = '';
+
+    function renderKitab() {
+      const filtered = kitabData.filter(item => {
+        const matchFilter = currentFilter === 'Semua' || item.kategori === currentFilter;
+        const q = currentSearch.trim().toLowerCase();
+        const matchSearch =
+          !q ||
+          item.judul.toLowerCase().includes(q) ||
+          item.pengarang.toLowerCase().includes(q) ||
+          item.deskripsi.toLowerCase().includes(q) ||
+          item.kategori.toLowerCase().includes(q);
+        return matchFilter && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        kitabGrid.innerHTML = '';
+        kitabEmpty.classList.remove('hidden');
+        return;
+      }
+
+      kitabEmpty.classList.add('hidden');
+      kitabGrid.innerHTML = filtered.map(item => `
+        <article class="bg-white rounded-2xl p-5 shadow-sm border border-sageSoft/70 flex flex-col hover:shadow-md transition">
+          <div class="flex items-start justify-between gap-2 mb-2.5">
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${
+              item.kategori === "Tafsir bil-Ma'tsur"
+                ? 'bg-emeraldDeep/10 text-emeraldDeep'
+                : item.kategori === "Tafsir bir-Ra'yi"
+                ? 'bg-sageSoft/70 text-emeraldDeep'
+                : item.kategori === "Ulumul Qur'an"
+                ? 'bg-amber-100 text-amber-900'
+                : 'bg-paperDark text-ink'
+            }">
+              ${item.kategori}
+            </span>
+            <span class="text-xs font-semibold text-inkMuted">#${String(item.id).padStart(2, '0')}</span>
+          </div>
+
+          <h3 class="font-serif font-bold text-base text-emeraldDeep leading-snug mb-1.5">
+            ${item.judul}
+          </h3>
+          <p class="text-xs font-medium text-inkMuted mb-3">
+            ${item.pengarang}
+          </p>
+
+          <p class="text-xs text-ink leading-relaxed mb-4 flex-1">
+            ${item.deskripsi}
+          </p>
+
+          <div class="pt-3 border-t border-paperDark space-y-1.5 text-[11px]">
+            <div>
+              <span class="font-semibold text-emeraldDeep">Pensyarah/Muhaqqiq:</span>
+              <span class="text-inkMuted"> ${item.muhaqqiq}</span>
+            </div>
+            <div>
+              <span class="font-semibold text-emeraldDeep">Edisi:</span>
+              <span class="placeholder-badge ml-1">${item.edisi}</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      updatePlaceholderCount();
+    }
+
+    // Event Filter Kategori
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('active', 'bg-emeraldDeep', 'text-paper', 'border-emeraldDeep');
+          b.classList.add('bg-white', 'text-ink', 'border-sageSoft');
+        });
+        btn.classList.add('active', 'bg-emeraldDeep', 'text-paper', 'border-emeraldDeep');
+        btn.classList.remove('bg-white', 'text-ink', 'border-sageSoft');
+        currentFilter = btn.dataset.filter;
+        renderKitab();
+      });
+    });
+
+    // Event Pencarian Cepat
+    kitabSearch.addEventListener('input', (e) => {
+      currentSearch = e.target.value;
+      renderKitab();
+    });
+
+    // Navigasi Tab
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+
+        tabPanels.forEach(panel => {
+          panel.classList.remove('active');
+          if (panel.id === `tab-${target}`) {
+            panel.classList.add('active');
+          }
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Hitung & Sorot tanda [ISI DATA]
+    function updatePlaceholderCount() {
+      const count = document.querySelectorAll('.placeholder-badge').length;
+      const el = document.getElementById('placeholderCount');
+      if (el) {
+        el.textContent = `${count} titik [ISI DATA]`;
+      }
+    }
+
+    let isHighlighted = false;
+    document.getElementById('toggleHighlightBtn').addEventListener('click', () => {
+      isHighlighted = !isHighlighted;
+      document.querySelectorAll('.placeholder-badge').forEach(badge => {
+        if (isHighlighted) {
+          badge.style.backgroundColor = '#F59E0B';
+          badge.style.color = '#FFFFFF';
+          badge.style.borderColor = '#B45309';
+        } else {
+          badge.style.backgroundColor = '';
+          badge.style.color = '';
+          badge.style.borderColor = '';
+        }
+      });
+    });
+
+    // Inisialisasi awal
+    renderKitab();
+  </script>
+</body>
+</html>
