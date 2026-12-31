@@ -1274,6 +1274,191 @@
     });
 
     // Inisialisasi awal
+
+    const KITAB_DATA = [
+      {
+        no: 1,
+        judul: "Jami' al-Bayan 'an Ta'wil Ayi al-Qur'an (Tafsir al-Tabari)",
+        pengarang: "Abu Ja'far Muhammad bin Jarir al-Tabari",
+        pensyarah: "-",
+        kategori: "Tafsir bil-Ma'tsur",
+        edisi: "Dar Hajr, tahqiq Abdullah bin Abdul Muhsin al-Turki.",
+        ringkasan: "Rujukan utama tafsir berbasis riwayat yang menghimpun penafsiran sahabat, tabi'in, serta pertimbangan bahasa Arab. Berguna untuk melacak akar riwayat awal sebelum membandingkan pendapat ulama belakangan; perhatikan pembagian jilid dan nomor ayat antar-cetakan."
+      },
+      {
+        no: 2,
+        judul: "Tafsir al-Qur'an al-'Azim (Tafsir Ibn Kathir)",
+        pengarang: "'Imad al-Din Isma'il bin 'Umar bin Kathir",
+        pensyarah: "-",
+        kategori: "Tafsir bil-Ma'tsur",
+        edisi: "Cetakan ke-2, 1420 H/1999 M, Dar Tayyibah, tahqiq Sami bin Muhammad Salamah.",
+        ringkasan: "Menonjolkan penafsiran Al-Qur'an dengan Al-Qur'an, hadis nabawi, serta atsar salaf. Sering dijadikan rujukan cepat untuk konteks riwayat populer, meski tetap perlu verifikasi takhrij hadis dan membedakan ringkasan dengan teks penuh di web."
+      },
+      {
+        no: 3,
+        judul: "Al-Durr al-Manthur fi al-Tafsir bi al-Ma'thur",
+        pengarang: "Jalal al-Din 'Abd al-Rahman al-Suyuti",
+        pensyarah: "-",
+        kategori: "Tafsir bil-Ma'tsur",
+        edisi: "Cetakan ke-1, 1436 H/2015 M, Dar Alam al-Kutub, tahqiq Abdullah bin Abdul Muhsin al-Turki.",
+        ringkasan: "Kompilasi riwayat tafsir berskala besar untuk memudahkan penelusuran atsar dan hadis terkait ayat. Membantu memetakan sebaran riwayat lintas sumber, tetapi belum menyajikan analisis sanad rinci sehingga perlu dipadukan dengan kitab takhrij."
+      },
+      {
+        no: 4,
+        judul: "Ma'alim al-Tanzil (Tafsir al-Baghawi)",
+        pengarang: "Abu Muhammad al-Husayn bin Mas'ud al-Baghawi",
+        pensyarah: "-",
+        kategori: "Tafsir bil-Ma'tsur",
+        edisi: "Belum terverifikasi nomor cetakan dan tahun edisi.",
+        ringkasan: "Memadukan riwayat secara ringkas dengan sentuhan bahasa dan fikih yang relatif terukur. Cocok sebagai jembatan antara tafsir riwayat murni dan uraian penjelasan yang lebih padat; periksa catatan kaki edisi yang dibuka."
+      },
+      {
+        no: 5,
+        judul: "Mafatih al-Ghayb (al-Tafsir al-Kabir)",
+        pengarang: "Fakhr al-Din Muhammad bin 'Umar al-Razi",
+        pensyarah: "-",
+        kategori: "Tafsir bir-Ra'yi",
+        edisi: "Cetakan ke-3, 1420 H, Dar Ihya al-Turath al-Arabi, Beirut.",
+        ringkasan: "Tafsir ensiklopedis yang kuat pada argumen kalam, logika, kebahasaan, dan munasabah antar-ayat. Sangat membantu menelusuri perdebatan konseptual, namun kurang praktis untuk ringkasan cepat tanpa memanfaatkan daftar isi atau indeks tema."
+      },
+      {
+        no: 6,
+        judul: "Anwar al-Tanzil wa Asrar al-Ta'wil (Tafsir al-Baydawi)",
+        pengarang: "Nasir al-Din 'Abd Allah bin 'Umar al-Baydawi",
+        pensyarah: "-",
+        kategori: "Tafsir bir-Ra'yi",
+        edisi: "Belum terverifikasi nomor cetakan dan tahun edisi.",
+        ringkasan: "Tafsir ringkas dan padat yang mengandalkan ketelitian sintaksis Arab, balaghah, serta intisari tafsir sebelumnya. Menjadi pintu masuk tradisi hasyiyah di kajian lanjutan; berhati-hati dengan singkatan istilah gramatikal di web."
+      },
+      {
+        no: 7,
+        judul: "Tafsir al-Jalalayn",
+        pengarang: "Jalal al-Din al-Mahalli & Jalal al-Din al-Suyuti",
+        pensyarah: "-",
+        kategori: "Tafsir bir-Ra'yi",
+        edisi: "Belum terverifikasi nomor cetakan dan tahun edisi.",
+        ringkasan: "Tafsir ringkas untuk orientasi cepat makna ayat. Kelebihannya ada pada keringkasan redaksi, sedangkan keterbatasannya adalah minimnya uraian dalil, asbabun nuzul, dan perdebatan metodologis sebelum merujuk ke tafsir besar."
+      },
+      {
+        no: 8,
+        judul: "Al-Kashshaf 'an Haqa'iq Ghawamid al-Tanzil",
+        pengarang: "Mahmud bin 'Umar al-Zamakhshari",
+        pensyarah: "-",
+        kategori: "Tafsir bir-Ra'yi",
+        edisi: "Belum terverifikasi nomor cetakan dan tahun edisi.",
+        ringkasan: "Rujukan klasik yang menonjolkan analisis balaghah, gaya bahasa, dan struktur ayat. Perlu dibaca dengan kesadaran kritis terhadap posisi teologis pengarang serta catatan koreksi ulama setelahnya saat menguji nuansa metafora Arab."
+      },
+      {
+        no: 9,
+        judul: "Hasyiyat al-Jamal 'ala al-Jalalayn (atau al-Sawi)",
+        pengarang: "Sulayman bin 'Umar al-'Ujayli / Ahmad al-Sawi",
+        pensyarah: "Catatan pinggir (hasyiyah) atas Tafsir al-Jalalayn",
+        kategori: "Kosakata/I'rab",
+        edisi: "Edisi cetak 1929, Matba'at al-Taqaddum al-Ilmiyah, Mesir.",
+        ringkasan: "Contoh lapisan hasyiyah yang memperluas ungkapan ringkas al-Jalalayn dengan penjelasan gramatikal, fikih, dan catatan kritis. Membantu pemustaka memahami lapisan komentar di balik tafsir pendek; periksa tata letak matan dan hasyiyah."
+      },
+      {
+        no: 10,
+        judul: "Al-Mufradat fi Gharib al-Qur'an",
+        pengarang: "al-Raghib al-Isfahani",
+        pensyarah: "-",
+        kategori: "Kosakata/I'rab",
+        edisi: "Cetakan ke-1, 1412 H, Dar al-Qalam dan Dar al-Shamiyah, tahqiq Safwan Adnan Dawudi.",
+        ringkasan: "Kamus tematik-leksikal yang menjelaskan makna kosakata kunci dan istilah khas Al-Qur'an beserta pergeseran pemakaiannya. Sangat membantu sebelum menyusun kueri pencarian berbasis akar kata Arab agar terhindar dari terjemahan instan."
+      },
+      {
+        no: 11,
+        judul: "Al-Mu'jam al-Mufahras li Alfaz al-Qur'an al-Karim",
+        pengarang: "Muhammad Fu'ad 'Abd al-Baqi",
+        pensyarah: "-",
+        kategori: "Kosakata/I'rab",
+        edisi: "Terbitan Dar al-Kutub al-Misriyah, Kairo, 1364 H/1945 M. Nomor cetakan belum terverifikasi",
+        ringkasan: "Indeks konkordansi yang memetakan lokasi surat dan ayat berdasarkan akar kata Arab. Melatih ketepatan morfologi sebelum beralih ke pencarian teks penuh di web, sekaligus membantu mengevaluasi hasil pencarian yang keliru."
+      },
+      {
+        no: 12,
+        judul: "Al-Itqan fi 'Ulum al-Qur'an",
+        pengarang: "Jalal al-Din al-Suyuti",
+        pensyarah: "-",
+        kategori: "Ulumul Qur'an",
+        edisi: "Edisi tahqiq Muhammad Abu al-Fadl Ibrahim, 1394 H/1974 M, al-Hay'ah al-Misriyah al-Ammah lil-Kitab.",
+        ringkasan: "Ensiklopedia klasik ilmu-ilmu Al-Qur'an yang merangkum naskh-mansukh, qira'at, asbabun nuzul, dan kaidah penafsiran. Berfungsi sebagai peta metodologis agar pembaca tidak menafsirkan ayat di luar konteks keilmuannya."
+      },
+      {
+        no: 13,
+        judul: "Al-Burhan fi 'Ulum al-Qur'an",
+        pengarang: "Badr al-Din Muhammad bin 'Abd Allah al-Zarkashi",
+        pensyarah: "-",
+        kategori: "Ulumul Qur'an",
+        edisi: "Edisi tahqiq Muhammad Abu al-Fadl Ibrahim, 1377 H/1958 M, Maktabah Mustafa al-Babi al-Halabi, Kairo.",
+        ringkasan: "Rujukan fundamental 'ulumul Qur'an yang menekankan sistematika teori, retorika, dan tradisi keilmuan sebelum era al-Itqan. Membandingkannya membantu melihat perkembangan istilah metodologis lintas abad."
+      },
+      {
+        no: 14,
+        judul: "Mabahith fi 'Ulum al-Qur'an",
+        pengarang: "Manna' al-Qattan",
+        pensyarah: "-",
+        kategori: "Ulumul Qur'an",
+        edisi: "Cetakan ke-3, 1421 H/2000 M, Maktabah al-Ma'arif, Riyadh.",
+        ringkasan: "Buku pegangan modern yang menyajikan pokok-pokok ilmu Al-Qur'an secara terstruktur dan mudah diakses mahasiswa tingkat awal. Berguna untuk menyamakan istilah dasar sebelum masuk ke kitab klasik berbahasa Arab yang lebih padat."
+      },
+      {
+        no: 15,
+        judul: "Muqaddimah fi Usul al-Tafsir",
+        pengarang: "Taqi al-Din Ahmad bin 'Abd al-Halim (Ibn Taymiyyah)",
+        pensyarah: "-",
+        kategori: "Ulumul Qur'an",
+        edisi: "Edisi tahqiq Adnan Zarzur, 1971, Dar al-Qur'an al-Karim, Kuwait. Nomor cetakan belum terverifikasi.",
+        ringkasan: "Risalah ringkas tentang prinsip-prinsip dasar penafsiran, terutama hierarki rujukan dan kehati-hatian terhadap riwayat lemah. Membantu pembaca membangun kriteria evaluasi otoritas tafsir dalam konteks perdebatan metodologi."
+      }
+    ];
+
+    function updatePlaceholders() {
+      const countEl = document.getElementById('placeholderCount');
+      if (!countEl) return;
+      const badges = document.querySelectorAll('.placeholder-badge');
+      let pending = 0;
+      badges.forEach(el => {
+        if (/isi data|cek edisi/i.test(el.textContent || '')) pending++;
+      });
+      countEl.textContent = `${pending} bagian perlu dilengkapi`;
+    }
+
+    function renderKitab() {
+      const kitabGrid = document.getElementById('kitabGrid');
+      const kitabEmpty = document.getElementById('kitabEmpty');
+      const kitabSearch = document.getElementById('kitabSearch');
+      const activeBtn = document.querySelector('.filter-btn.active');
+      const activeFilter = activeBtn ? activeBtn.dataset.filter : 'Semua';
+      const q = (kitabSearch?.value || '').trim().toLowerCase();
+
+      const filtered = KITAB_DATA.filter(item => {
+        const matchCat = activeFilter === 'Semua' || item.kategori === activeFilter;
+        const text = `${item.judul} ${item.pengarang} ${item.pensyarah} ${item.kategori} ${item.ringkasan}`.toLowerCase();
+        return matchCat && (!q || text.includes(q));
+      });
+
+      if (kitabGrid) {
+        kitabGrid.innerHTML = filtered.map(item => `
+          <article class="bg-white rounded-2xl p-5 shadow-sm border border-sageSoft/70 flex flex-col">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-semibold text-emeraldMid bg-sageSoft/50 px-2.5 py-0.5 rounded-full">${item.kategori}</span>
+              <span class="text-xs text-inkMuted font-medium">#${item.no}</span>
+            </div>
+            <h3 class="font-serif text-base font-bold text-emeraldDeep leading-snug">${item.judul}</h3>
+            <p class="text-xs text-inkMuted mt-1"><strong>Pengarang:</strong> ${item.pengarang}</p>
+            <p class="text-xs text-inkMuted"><strong>Pensyarah:</strong> ${item.pensyarah}</p>
+            <p class="text-xs text-inkMuted mb-3"><strong>Edisi:</strong> ${item.edisi}</p>
+            <p class="text-sm text-ink leading-relaxed mt-auto pt-3 border-t border-paperDark">${item.ringkasan}</p>
+          </article>
+        `).join('');
+      }
+
+      if (kitabEmpty) {
+        kitabEmpty.classList.toggle('hidden', filtered.length > 0);
+      }
+      updatePlaceholders();
+    }
     renderKitab();
   </script>
 </body>
